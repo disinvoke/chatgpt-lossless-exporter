@@ -199,7 +199,19 @@ export function fmtCite(nums: { n: number; src: SourceRecord; url?: string | nul
 }
 
 export function escapeLinkText(s: string): string { return s.replace(/([\[\]\\])/g, '\\$1').replace(/\n/g, ' '); }
-export function escapeUrl(u: string): string { return u.replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/</g, '%3C').replace(/>/g, '%3E'); }
+/**
+ * A Markdown link destination. URLs come from conversation data, so only http(s), mailto and
+ * relative paths are written as links; any other scheme (javascript:, data:, file:, vbscript:…) and
+ * backslash or protocol-relative tricks become an inert `#`. The original URL is still kept in
+ * conversation.json and sources.json.
+ */
+export function escapeUrl(u: string): string {
+  const h = u.trim().replace(/[\t\n\r]/g, '');
+  const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(h)?.[1]?.toLowerCase();
+  const ok = scheme ? scheme === 'http' || scheme === 'https' || scheme === 'mailto' : !/^[\\/][\\/]/.test(h) && !h.includes('\\');
+  if (!ok) return '#';
+  return h.replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/</g, '%3C').replace(/>/g, '%3E');
+}
 
 /**
  * Processes citations of one text part. `partOffset` lets multi-part messages map indices
