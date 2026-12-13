@@ -3,8 +3,9 @@
 *Last updated: December 13, 2026*
 
 ChatGPT Lossless Exporter is a browser extension that saves your own ChatGPT conversations to your
-computer. It does not collect, sell or share any of your data. This page explains exactly what it
-touches and where that data goes.
+computer. It reads your conversations (messages, text and attached files) only to write them into
+export files on your computer. None of it is sent to the developer or to anyone else, and nothing is
+sold or shared. This page explains exactly what it touches and where that data goes.
 
 ## What the extension reads
 
