@@ -1,0 +1,25 @@
+{
+  "name": "chatgpt-lossless-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lossless ChatGPT conversation exporter and archiver (Chrome MV3 extension)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\""
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "highlight.js": "^11.12.0",
+    "katex": "^0.19.1",
+    "marked": "^18.4.1"
+  }
+}

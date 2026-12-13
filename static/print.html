@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Print conversation</title>
+<style>
+  html,body{margin:0;height:100%;font:14px system-ui,sans-serif;background:#fff}
+  .bar{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#f4f4f4;border-bottom:1px solid #ddd;z-index:1}
+  .bar button{height:30px;padding:0 14px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer}
+  iframe{position:fixed;top:45px;left:0;width:100%;height:calc(100% - 45px);border:0}
+  @media print{.bar{display:none}iframe{top:0;height:100%}}
+</style>
+</head>
+<body>
+<div class="bar"><b>Save as PDF</b><span id="status">Loading…</span><span style="flex:1"></span><span>Choose “Save as PDF” as the destination.</span><button id="print" type="button">Print…</button></div>
+<iframe id="doc" title="Conversation"></iframe>
+<script src="print.js"></script>
+</body>
+</html>
