@@ -204,13 +204,24 @@ export function escapeLinkText(s: string): string { return s.replace(/([\[\]\\])
  * relative paths are written as links; any other scheme (javascript:, data:, file:, vbscript:…) and
  * backslash or protocol-relative tricks become an inert `#`. The original URL is still kept in
  * conversation.json and sources.json.
+ *
+ * The check is made on what a Markdown viewer and a browser would actually use: control characters
+ * (which browsers drop) are removed first, and the scheme must be literal ASCII at the very start, so
+ * character references such as `&#106;avascript:` cannot form one after decoding. In relative
+ * destinations `&` is percent-encoded so nothing in them can be decoded into a scheme.
  */
 export function escapeUrl(u: string): string {
-  const h = u.trim().replace(/[\t\n\r]/g, '');
+  const h = u.replace(/[\u0000-\u001F\u007F]/g, '').trim();
   const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(h)?.[1]?.toLowerCase();
-  const ok = scheme ? scheme === 'http' || scheme === 'https' || scheme === 'mailto' : !/^[\\/][\\/]/.test(h) && !h.includes('\\');
-  if (!ok) return '#';
-  return h.replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/</g, '%3C').replace(/>/g, '%3E');
+  let out: string;
+  if (scheme) {
+    if (scheme !== 'http' && scheme !== 'https' && scheme !== 'mailto') return '#';
+    out = h;
+  } else {
+    if (/^[\\/][\\/]/.test(h) || h.includes('\\') || /^[^/?#]*:/.test(h)) return '#';
+    out = h.replace(/&/g, '%26');
+  }
+  return out.replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/</g, '%3C').replace(/>/g, '%3E');
 }
 
 /**

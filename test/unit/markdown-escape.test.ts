@@ -20,12 +20,24 @@ test('escaped tags render as visible text in the HTML export', () => {
 
 test('Markdown links only carry http(s), mailto or relative destinations', async () => {
   const { escapeUrl, processCitations, SourceRegistry } = await import('../../src/model/citations.ts');
-  for (const bad of ['javascript:alert(1)', 'JaVaScRiPt:alert(1)', ' java\tscript:alert(1)', 'data:text/html,<script>x</script>', 'vbscript:x', 'file:///C:/x', '\\\\host\\share', '//evil.example/x']) {
+  for (const bad of ['javascript:alert(1)', 'JaVaScRiPt:alert(1)', ' java\tscript:alert(1)', 'data:text/html,<script>x</script>', 'vbscript:x', 'file:///C:/x', '\\\\host\\share', '//evil.example/x',
+    '\u0001javascript:alert(1)', 'java\u0000script:alert(1)', '\u000Bjavascript:alert(1)']) {
     assert.equal(escapeUrl(bad), '#', bad);
+  }
+  // Character references cannot form a scheme: "&" is percent-encoded, leaving an inert relative link.
+  for (const bad of ['&#106;avascript:alert(1)', '&#x6A;avascript:alert(1)', 'javascript&colon;alert(1)']) {
+    const e = escapeUrl(bad);
+    assert.ok(!e.includes('&') && !/^[a-z][a-z0-9+.-]*:/i.test(e), `${bad} -> ${e}`);
   }
   assert.equal(escapeUrl('https://a.example/x y(1)'), 'https://a.example/x%20y%281%29');
   assert.equal(escapeUrl('mailto:a@b.example'), 'mailto:a@b.example');
   assert.equal(escapeUrl('files/uploads/a b.png'), 'files/uploads/a%20b.png');
+  assert.equal(escapeUrl('files/uploads/Q&A.pdf'), 'files/uploads/Q%26A.pdf', 'no character references survive in relative links');
+  assert.equal(escapeUrl('https://a.example/?x=1&y=2'), 'https://a.example/?x=1&y=2', 'query strings untouched');
+  // what a Markdown renderer makes of every escaped destination: never a script link
+  for (const bad of ['&#106;avascript:alert(1)', '&#x6A;avascript:alert(1)', 'javascript&colon;alert(1)', '\u0001javascript:alert(1)']) {
+    assert.doesNotMatch(markdownToHtml(`[x](${escapeUrl(bad)})`), /href="\s*(javascript|vbscript|data):/i, bad);
+  }
   // end to end: a citation whose URL is javascript: renders without a live link
   const marker = '\ue200url\ue202x\ue201';
   const text = `See ${marker}.`;
