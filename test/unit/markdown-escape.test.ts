@@ -46,3 +46,24 @@ test('Markdown links only carry http(s), mailto or relative destinations', async
   assert.doesNotMatch(r.text, /javascript:/i);
   assert.match(markdownToHtml(r.text), /click me/);
 });
+
+test('inline and display math render in HTML; Markdown gets $ delimiters; prices stay text', async () => {
+  const { normalizeConversation } = await import('../../src/model/normalize.ts');
+  const { renderConversationHtml } = await import('../../src/render/html.ts');
+  const { renderConversationMarkdown } = await import('../../src/render/markdown.ts');
+  const text = 'Since \\(a \\neq 0\\), divide by \\(a\\):\n\n\\[x = \\frac{-b}{2a}\\]\n\nIt costs $5 or $6.';
+  const msg = (id: string, role: string, t: string) => ({ id, author: { role }, create_time: 1, content: { content_type: 'text', parts: [t] }, status: 'finished_successfully', metadata: {}, recipient: 'all' });
+  const mapping: any = {
+    r: { id: 'r', parent: null, children: ['u'] },
+    u: { id: 'u', parent: 'r', children: ['a'], message: msg('u', 'user', 'why?') },
+    a: { id: 'a', parent: 'u', children: [], message: msg('a', 'assistant', text) },
+  };
+  const conv = normalizeConversation({ conversationId: 'c', batch: { id: 'c', title: 'Math', mapping, current_node: 'a' }, representations: [{ kind: 'batch', ok: true, node_count: null, raw_path: null }] } as any);
+  const html = renderConversationHtml(conv);
+  assert.equal((html.match(/<math\b/g) ?? []).length, 3, 'two inline + one display formula rendered');
+  assert.doesNotMatch(html, /\$a\\neq|\\\(a/, 'no raw LaTeX left');
+  assert.match(html, /It costs \$5 or \$6\./);
+  const md = renderConversationMarkdown(conv);
+  assert.match(md, /Since \$a \\neq 0\$, divide by \$a\$:/);
+  assert.match(md, /\$\$\nx = \\frac\{-b\}\{2a\}\n\$\$/);
+});

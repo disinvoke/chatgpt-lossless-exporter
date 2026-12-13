@@ -47,7 +47,7 @@ details.fold>summary::before{content:"▸";display:inline-block;margin-right:.5e
 details.fold[open]>summary::before{transform:rotate(90deg)}
 details.fold>.fold-body{padding:.2em 1em .8em;font-size:.92rem}
 details.fold.reasoning{background:transparent;border-style:dashed}
-.math-display{overflow-x:auto;margin:.8em 0;text-align:center}
+.math-display{overflow-x:auto;overflow-y:hidden;padding:.25em 0;margin:.55em 0;text-align:center}
 math{font-size:1.08em}
 .cite{font-size:.72em;vertical-align:super;line-height:0}
 .cite a{background:var(--soft2);border-radius:4px;padding:0 .3em;color:var(--muted)}

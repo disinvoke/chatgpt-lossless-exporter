@@ -106,7 +106,8 @@ export function renderMarkdownText(ctx: MdContext, text: string, nodeId: string,
       out = out.slice(0, wb.start) + replacement + out.slice(wb.end);
     }
   }
-  return normalizeMath(out);
+  // Markdown viewers want $ / $$; the HTML renderer reads \( \) and \[ \] itself (a single $ would misread prices).
+  return ctx.htmlMode ? out : normalizeMath(out);
 }
 
 /** Backslash-escapes `<` that would open an HTML tag, outside code fences and inline code. */
