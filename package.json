@@ -1,6 +1,6 @@
 {
   "name": "chatgpt-lossless-exporter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Lossless ChatGPT conversation exporter and archiver (Chrome MV3 extension)",
   "type": "module",

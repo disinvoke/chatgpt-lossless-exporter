@@ -2,7 +2,7 @@
 // so this module is importable from Node tests, the content script and the viewer.
 
 export const EXPORTER_NAME = 'ChatGPT Lossless Exporter';
-export const EXPORTER_VERSION = '1.0.0';
+export const EXPORTER_VERSION = '1.0.1';
 
 export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
