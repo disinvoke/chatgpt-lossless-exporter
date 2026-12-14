@@ -7,10 +7,9 @@ Screenshots are 1280×800 captures of real exports built from made-up demo conve
 
 Written as plain prose. The first version was rejected for "excessive keywords" (policy reference
 Yellow Argon) because it listed file formats one after another; keep format names to a minimum.
+The store shows the manifest summary directly above this text, so don't open by restating it.
 
-Save your ChatGPT conversations to your own computer, completely and exactly as they are.
-
-Most exporters copy what is on the screen. ChatGPT Lossless Exporter reads each conversation the way ChatGPT itself stores it, so nothing is left behind: every branch of a conversation (including regenerated answers and edited messages), Deep Research reports with their sources and research steps, canvas documents with all their revisions, citations, and the files and images you uploaded or generated.
+Most exporters only copy what is on the screen. ChatGPT Lossless Exporter reads each conversation the way ChatGPT itself stores it, so nothing is left behind: every branch of a conversation (including regenerated answers and edited messages), Deep Research reports with their sources and research steps, canvas documents with all their revisions, citations, and the files and images you uploaded or generated.
 
 What you get
 • A complete archive with an offline viewer that opens in any browser, so you can read and search your chats without being online.
